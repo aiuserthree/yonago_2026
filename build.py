@@ -425,12 +425,21 @@ GUIDE_DAY4 = guide_card(
 )
 
 
+def map_url(h):
+    return "https://www.google.com/maps/search/?api=1&amp;query=" + quote(h["jp"])
+
+
+def map_btn(h, label="지도에서 숙소 보기"):
+    return f'<a class="btn secondary" href="{map_url(h)}" target="_blank" rel="noopener">{label} (구글 지도)</a>'
+
+
 def today_stay(key, label):
     h = HOTELS[key]
     return f"""<a class="card stay-card" href="/stay-{key}" style="display:grid;grid-template-columns:96px 1fr;align-items:center">
     <div style="height:96px">{img(h['photos'][0], h['name'])}</div>
     <div class="card-body"><div class="tiny">{label}</div><strong>{escape(h['name'])}</strong><span class="small muted">{escape(h['meal'])} · {h.get('nights', 1)}박 {won(stay_total(h))} (1인 {won(stay_total(h) // 2)})</span></div>
-  </a>"""
+  </a>
+  {map_btn(h, escape(h['name']) + ' 지도')}"""
 
 
 day1 = day_tabs("day1") + f"""
@@ -580,6 +589,7 @@ def hotel_page(key):
       <dt>위치</dt><dd>{escape(h['access'])}</dd>
       <dt>주소</dt><dd>{escape(h['addr'])}</dd>
     </dl>
+    {map_btn(h)}
   </div>
 </section>
 <section class="section">

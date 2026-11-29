@@ -117,7 +117,7 @@ HOTELS = {
         "cancel": "예약 완료 · 11/29까지 무료 취소 · 11/28 자동 결제",
         "addr": "125 Meiji-cho, Yonago (米子市明治町125)",
         "conv": [("세븐일레븐", "요나고역 안 「가이나 로드」 통로 · 도보 1~2분", "35.4229876,133.3360614"),
-                 ("이온 (마트)", "역 앞 이온 요나고에키마에점 · 이온은행 ATM", "イオン米子駅前店"),
+                 ("이온 (마트)", "역 앞 이온 요나고에키마에점 · 11/29 ATM 들르는 곳", "イオン米子駅前店"),
                  ("로손", "약 650m · 도보 8분쯤", "35.4270930,133.3300570"),
                  ("패밀리마트", "약 700m · 도보 10분쯤", "35.4261097,133.3433537")],
         "conv_note": "역 안 세븐일레븐은 밤에 일찍 닫을 수 있어요. 필요한 건 저녁에 미리 사 두세요.",
@@ -274,7 +274,7 @@ home = f"""
   <div class="section-head"><h2>일정</h2><a href="/day1">자세히</a></div>
   <div class="card">
     <a class="day-link" href="/day1"><div class="day-badge"><span class="d">DAY</span><span class="n">1</span></div>
-      <div><h3>도착 · 마쓰에로</h3><p>11/29 일 · 14:50 도착, 직행 버스로 마쓰에, 이온 마쓰에점 ATM</p></div>{CHEV}</a>
+      <div><h3>도착 · 마쓰에로</h3><p>11/29 일 · 14:50 도착, 요나고역 ATM, JR로 마쓰에 도미인</p></div>{CHEV}</a>
   </div>
   <div class="card">
     <a class="day-link" href="/day2"><div class="day-badge"><span class="d">DAY</span><span class="n">2</span></div>
@@ -352,30 +352,31 @@ def guide_card(gid, title, chip, steps, note, source):
 
 
 GUIDE_DAY1 = guide_card(
-    "airport-guide", "공항 → 마쓰에역 직행 버스 → 도미인 가는 길", "11/29",
+    "airport-guide", "공항 → 요나고역 → 도미인 마쓰에 가는 길", "11/29",
     [
         ("14:50", "입국 심사 · 세관", "위탁 수하물이 없어서 짐 찾는 곳은 그냥 지나가요. 끝나면 1층 도착 로비로 나가요."),
-        ("도착", "마쓰에역행 버스 타는 곳 찾기", "요나고 기타로 공항 연락버스(米子鬼太郎空港連絡バス) 마쓰에역행이에요. 비행기 도착에 맞춰 출발해요. 도착 로비 안내판이나 버스 승강장에서 「松江駅」를 찾고, 모르겠으면 안내 데스크에 아래 문장을 보여 주세요.",
-         ("松江駅行きのバスはどこから出ますか？", "마쓰에역 가는 버스는 어디서 타나요?")),
-        ("승차", "마쓰에역행 연락버스", "공항 → JR 마쓰에역 약 45분 · 약 ¥1,200(1인) · 현금. 한국에서 바꿔 온 엔화로 내요. 탈 때 아래 문장으로 확인하세요.",
-         ("松江駅まで行きますか？", "마쓰에역까지 가나요?"), True),
-        ("하차", "마쓰에역 → 도미인 걷기", "도보 약 5분(350m). 신오하시 상점가 바로 옆이에요. 길을 모르겠으면 아래 문장을 보여 주세요.",
+        ("~15:40", "버스 승강장 7번 찾기", "터미널 밖 버스 승강장에서 7번을 찾아요. 모르겠으면 안내 데스크에 아래 문장을 보여 주세요.",
+         ("ソウル便の連絡バスはどこですか？", "서울편 연계버스는 어디서 타나요?")),
+        ("15:50", "인천 노선 연계버스 승차", "정류장은 공항 → 가이케 온천 → 요나고역 북口, 딱 3곳이에요. 가이케 온천 다음 정류장(두 번째 정류장)에서 내려요. 가이케 온천 16:15 → 요나고역 16:35, 약 45분 · ¥640 현금. 일요일에도 다니고, 비행기가 늦으면 버스도 기다려요.",
+         ("米子駅で降ります。", "요나고역에서 내려요."), True),
+        ("16:35", "요나고역 북口 하차 → 이온 ATM", "역 앞 이온 요나고에키마에점 1층 ATM(도보 약 4분, 9:00–23:00)에서 현금 약 ¥30,000을 뽑아요."),
+        ("17:00", "JR 요나고 → 마쓰에", "산인본선 마쓰에 방면 보통열차 약 30분 · ¥510. 요나고 → 야스기 → 아라시마 → 이야 → 히가시마쓰에 → 마쓰에, 다섯 번째 역에서 내려요(중간 4개 역). 특급 야쿠모는 특급권이 따로 들어요. 승강장을 모르면 역무원에게 아래 문장을 보여 주세요.",
+         ("松江に行く電車は何番線ですか？", "마쓰에 가는 열차는 몇 번 승강장인가요?"), True),
+        ("17:40", "마쓰에역 → 도미인 걷기", "도보 약 5분(350m). 신오하시 상점가 바로 옆이에요. 길을 모르겠으면 아래 문장을 보여 주세요.",
          ("ドーミーインEXPRESS松江はどこですか？", "도미인 익스프레스 마쓰에는 어디인가요?")),
-        ("인출", "이온 마쓰에점 ATM에서 현금 인출", "도미인에서 도보 약 10~12분(850m) · 9:00–22:00 · 일요일 영업. 이온은행 ATM에서 트래블월렛으로 약 ¥30,000을 뽑아요.",
-         ("イオン松江店はどこですか？", "이온 마쓰에점은 어디인가요?"), True),
     ],
-    "버스는 비행기 도착에 맞춰 다니지만, 서울편에 맞는 차가 있는지는 미리 확인하지 못했어요. 맞는 차가 없거나 오래 기다려야 하면 아래 대안(7번 승강장 서울편 연계버스 15:50 → 요나고역 → JR)으로 가요. 요금 ¥1,200은 예약 사이트 표시라 정가와 조금 다를 수 있어요.",
-    "Jorudan 공항 연락버스 정보(소요 45분, 문의 마쓰에 이치바타 교통 0852-22-3681 · 히노마루 하이어 0859-22-3231), 버스히카쿠 노선 페이지(요금 표시), Agoda 숙소 위치 정보(마쓰에역 350m).",
+    "버스는 서울편이 결항하면 운행하지 않고, 만차면 못 탈 수 있어요. 놓치면 JR 사카이선(요나고공항역 16:12·17:03, 약 30분 · ¥240)이나 택시(약 30분 · 약 ¥5,500)로 요나고역까지 가요. 요나고→마쓰에 특급(약 20분)은 요금이 더 들어요.",
+    "요나고 공항 서울편 연계버스 시간표(2026.03 게시), JR 사카이선 평일 시간표, Agoda 숙소 위치 정보(마쓰에역 350m).",
 )
 
-ALT_DAY1 = """<article class="card card-body guide" id="yonago-route">
-    <div class="row"><strong>대안 · 연계버스 → 요나고역 → JR 마쓰에</strong><span class="chip">직행 버스가 없을 때</span></div>
+ALT_DAY1 = """<article class="card card-body guide" id="matsue-bus">
+    <div class="row"><strong>대안 · 공항 → 마쓰에역 직행 버스</strong><span class="chip">갈아타기 없음</span></div>
     <ol class="timeline">
-      <li class="tl"><span class="t">15:50</span><span class="dot"></span><div class="c"><h3>공항 7번 승강장 서울편 연계버스</h3><p>가이케 온천 16:15 → 요나고역 북口 16:35(두 번째 정류장) · ¥640 · 현금.</p><div class="phrase"><span class="jp" lang="ja">ソウル便の連絡バスはどこですか？</span><span class="ko">서울편 연계버스는 어디서 타나요?</span></div></div></li>
-      <li class="tl"><span class="t">16:40</span><span class="dot"></span><div class="c"><h3>요나고역 앞 이온 ATM</h3><p>이온 요나고에키마에점 1층(도보 약 4분, 9:00–23:00). 여기서 뽑으면 마쓰에에서는 안 들러도 돼요.</p></div></li>
-      <li class="tl key"><span class="t">17:00</span><span class="dot"></span><div class="c"><h3>JR 요나고 → 마쓰에</h3><p>산인본선 보통열차 약 30분 · ¥510 · 다섯 번째 역(야스기 · 아라시마 · 이야 · 히가시마쓰에 다음). 마쓰에역에서 도미인까지 도보 약 5분.</p><div class="phrase"><span class="jp" lang="ja">松江に行く電車は何番線ですか？</span><span class="ko">마쓰에 가는 열차는 몇 번 승강장인가요?</span></div></div></li>
+      <li class="tl"><span class="t">도착</span><span class="dot"></span><div class="c"><h3>공항 버스 승강장에서 마쓰에행 찾기</h3><p>요나고 기타로 공항 연락버스(米子鬼太郎空港連絡バス)예요. 마쓰에 이치바타 교통과 히노마루 하이어가 같이 운행해요. 비행기 도착에 맞춰 출발하니, 도착 로비 안내판에서 다음 차 시간을 확인하세요.</p><div class="phrase"><span class="jp" lang="ja">松江駅行きのバスはどこから出ますか？</span><span class="ko">마쓰에역 가는 버스는 어디서 타나요?</span></div></div></li>
+      <li class="tl key"><span class="t">45분</span><span class="dot"></span><div class="c"><h3>JR 마쓰에역 하차</h3><p>공항 → JR 마쓰에역 직행이고, 약 45분 걸려요. 요금은 약 ¥1,200 현금이에요(예약 사이트 표시, 정가는 확인 못 함). 내리면 도미인까지 도보 약 5분이에요.</p></div></li>
     </ol>
-    <p class="tiny">근거: 요나고 공항 서울편 연계버스 시간표(2026.03 게시), JR 서일본 산인본선 시간표. 연계버스는 서울편이 결항하면 운행하지 않아요.</p>
+    <div class="note"><span class="mk">!</span><span>이 버스로 가면 요나고역 이온 ATM에 들르지 못해요. 엔화 현금은 마쓰에역 근처나 이온 마쓰에점(도미인에서 약 850m)에서 뽑으세요. 서울편 도착에 맞춘 차가 있는지는 확인하지 못했어요. 차가 없거나 너무 늦게 출발하면 위의 기본 경로(7번 연계버스 → 요나고역 → JR)로 가세요.</span></div>
+    <p class="tiny">근거: Jorudan 공항 연락버스 정보(소요 45분, 문의 마쓰에 이치바타 교통 0852-22-3681 · 히노마루 하이어 0859-22-3231), 버스히카쿠 노선 페이지(요금 표시). 정확한 시간과 요금은 현지에서 다시 확인하세요.</p>
   </article>"""
 
 GUIDE_DAY2 = guide_card(
@@ -459,16 +460,16 @@ day1 = day_tabs("day1") + f"""
   <ol class="timeline">
     {tl("11:00", "인천공항 제2터미널 도착", "하나은행 공항 지점에서 신청한 엔화 수령(여권 · 신청 내역). 모바일 체크인 완료 · 위탁 수하물이 없어 카운터 없이 바로 출국장으로. 여권과 모바일 탑승권 QR을 보여 주면 돼요. 탑승은 13:10 마감이에요.")}
     {tl("13:20", "RS471 인천 출발", "비행 1시간 30분", "key")}
-    {tl("14:50", "요나고 기타로 공항 도착", "입국 심사 후 1층 도착 로비 버스 승강장에서 마쓰에역행 버스로. 버스비는 한국에서 바꿔 온 엔화 현금으로")}
-    {tl("15:20", "마쓰에역행 공항 연락버스", "현지 이름: 米子鬼太郎空港連絡バス(松江駅行き) · 비행기 도착에 맞춰 출발(시간은 현장 확인) · 약 45분 · 약 ¥1,200 · 현금. 맞는 차가 없으면 아래 대안 경로로", "move")}
-    {tl("~16:40", "도미인 익스프레스 마쓰에 체크인", "마쓰에역에서 도보 약 5분. 싱글룸 2실 · 2박 · 조식 포함", "key")}
-    {tl("17:15", "이온 마쓰에점 ATM에서 현금 인출", "도미인에서 도보 약 10~12분(850m) · 9:00–22:00. 남은 일정 현금 약 ¥30,000", "key")}
+    {tl("14:50", "요나고 기타로 공항 도착", "입국 심사 후 7번 승강장으로. 버스비는 한국에서 바꿔 온 엔화 현금으로")}
+    {tl("15:50", "인천 노선 연계버스 탑승", "현지 이름: ソウル便連絡バス · 공항 7번 → 가이케 온천 16:15 → 요나고역 북口 16:35(두 번째 정류장) · ¥640 · 현금", "move")}
+    {tl("16:40", "이온 ATM에서 현금 인출", "요나고역 앞 이온 1층 ATM 코너(도보 약 4분, 9:00–23:00). 남은 일정 현금 약 ¥30,000", "key")}
+    {tl("17:00", "JR 요나고 → 마쓰에", "산인본선 보통열차 약 30분 · ¥510 · 다섯 번째 역(야스기 · 아라시마 · 이야 · 히가시마쓰에 다음)", "move")}
+    {tl("17:40", "도미인 익스프레스 마쓰에 체크인", "마쓰에역에서 도보 약 5분. 싱글룸 2실 · 2박 · 조식 포함", "key")}
     {tl("18:30", "마쓰에역 주변 저녁", "신오하시 상점가와 역 주변 식당. 시마네 명물 이즈모 소바도 좋아요")}
     {tl("21:30", "도미인 무료 야식 라멘", "밤에 무료 라멘과 아이스크림을 줘요. 시간은 체크인 때 확인하세요")}
   </ol>
   </div>
   {GUIDE_DAY1}
-  {ALT_DAY1}
   {today_stay("dormy", "오늘부터 2박 · 싱글룸 2실")}
 </section>
 """
@@ -661,18 +662,9 @@ transport = """
 
 <section class="section">
   <div class="section-head"><h2>공항 ↔ 시내</h2></div>
-  <div class="card card-body">
-    <div class="row"><strong>공항 → 마쓰에역 연락버스</strong><span class="chip accent">도착일</span></div>
-    <p class="small muted">요나고 기타로 공항 연락버스(米子鬼太郎空港連絡バス). 마쓰에 이치바타 교통 · 히노마루 하이어가 같이 운행하고, 비행기 도착에 맞춰 출발해요.</p>
-    <dl class="kv">
-      <dt>구간</dt><dd>공항 → <b>JR 마쓰에역</b> 직행 · 약 45분</dd>
-      <dt>요금</dt><dd>약 ¥1,200 · 현금 (예약 사이트 표시, 정가 확인 못 함)</dd>
-      <dt>문의</dt><dd>마쓰에 이치바타 교통 0852-22-3681</dd>
-    </dl>
-  </div>
   <a class="card card-body" href="/day1#airport-guide" style="text-decoration:none">
-    <div class="row"><strong>공항 → 마쓰에역 → 도미인</strong><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
-    <p class="small muted">마쓰에역 직행 연락버스, 이온 마쓰에점 ATM까지 단계별 안내와 보여 주기용 일본어 문장 · 직행 버스가 없을 때 대안 경로</p>
+    <div class="row"><strong>공항 → 요나고역 → 도미인 마쓰에</strong><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
+    <p class="small muted">7번 승강장 연계버스, 요나고역 ATM, JR 마쓰에까지 단계별 안내와 보여 주기용 일본어 문장</p>
   </a>
   <a class="card card-body" href="/day2#lake-guide" style="text-decoration:none">
     <div class="row"><strong>마쓰에 → 가이케 바닷가 → 신지호 노을</strong><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
@@ -687,12 +679,12 @@ transport = """
     <p class="small muted">북쪽 출구 7번 승강장 13:35 연계버스, 놓쳤을 때 JR 13:38</p>
   </a>
   <div class="card card-body">
-    <div class="row"><strong>인천 노선 연계버스</strong><span class="chip accent">귀국일</span></div>
+    <div class="row"><strong>인천 노선 연계버스</strong><span class="chip accent">추천</span></div>
     <p class="small muted">현지 정식 이름은 국제선(서울편) 연락버스(国際線 ソウル便連絡バス)예요. 에어서울 인천↔요나고 편 시간에 맞춰 히노마루 버스가 운행해요. 정류장 안내판에서는 「ソウル便」을 찾으세요.</p>
     <dl class="kv">
-      <dt>도착일</dt><dd>직행 버스로 바꿔서 안 타요. 마쓰에행이 없을 때만: 공항 7번 15:50 → 가이케 온천 16:15 → 요나고역 북口 16:35</dd>
+      <dt>도착일</dt><dd>공항 7번 15:50 → 가이케 온천 16:15 → <b>요나고역 북口 16:35 하차</b></dd>
       <dt>귀국일</dt><dd><b>요나고역 북口 7번 13:35 승차</b> → 가이케 온천 13:55 → 공항 14:20</dd>
-      <dt>요금</dt><dd>요나고역 ↔ 공항 ¥640 · 현금</dd>
+      <dt>요금</dt><dd>요나고역 ↔ 공항 ¥640 · 현금 (도착일 ¥640 + 귀국일 ¥640)</dd>
     </dl>
     <p class="small muted">정류장은 <b>공항 · 가이케 온천 · 요나고역 북口</b> 3곳뿐이에요. 공항에서 타면 가이케 온천 다음, <b>두 번째 정류장이 요나고역</b>이에요. 가이케 온천 안에서 정확히 어디 서는지는 공식 안내에 없어요.</p>
     <p class="tiny">요나고 공항 공식 시간표(2026-27 동계) 기준. 인천 노선 항공편이 결항하면 운행하지 않고, 만차면 못 탈 수 있어요.</p>
@@ -712,7 +704,7 @@ transport = """
   <div class="card">
     <div class="table-wrap" style="padding:4px 16px">
     <table class="money">
-      <tr><td>요나고 ↔ 마쓰에 (JR 산인본선 보통)<div class="tiny">약 30분 · 11/30 왕복, 12/1 (11/29은 공항 직행 버스)<br>요나고 → 야스기 → 아라시마 → 이야 → 히가시마쓰에 → 마쓰에 (다섯 번째 역)</div></td><td>¥510</td></tr>
+      <tr><td>요나고 ↔ 마쓰에 (JR 산인본선 보통)<div class="tiny">약 30분 · 11/29, 11/30 왕복, 12/1<br>요나고 → 야스기 → 아라시마 → 이야 → 히가시마쓰에 → 마쓰에 (다섯 번째 역)</div></td><td>¥510</td></tr>
       <tr><td>요나고역 ↔ 가이케 온천 (가이케선 버스)<div class="tiny">약 20분 · 평일 시간당 2–4편 · 막차 20:45</div></td><td>약 ¥300</td></tr>
             <tr><td>요나고 ↔ 사카이미나토 (JR 사카이선)<div class="tiny">약 50분 · 요괴 그림 열차 · 0번 승강장</div></td><td>¥330</td></tr>
     </table>
@@ -740,8 +732,8 @@ budget = """
       <tr><td>항공권 왕복 2명 · 예약 완료 (에어서울 · 위탁 수하물 미포함)</td><td id="flight-amt" data-won="421884">₩421,884</td></tr>
       <tr><td>숙소 3박 · 예약 완료 (도미인 마쓰에 싱글룸 2실 2박 ₩304,544 + 워싱턴 스탠다드 싱글 2실 1박 ₩108,806 · 모두 조식 포함)<div class="tiny">1인 ₩206,675 (도미인 ₩152,272 + 워싱턴 ₩54,403)</div></td><td id="stay-amt" data-won="413350">₩413,350</td></tr>
       <tr><td class="muted">예약 소계 (항공권 + 숙소)<div class="tiny">1인 ₩417,617 · 남은 결제: 11/26 도미인 ₩304,544 · 11/28 워싱턴 ₩108,806 자동 결제</div></td><td class="muted">₩835,234</td></tr>
-      <tr><td>공항 → 마쓰에역 연락버스 2명 (11/29 · 약 ¥1,200)</td><td data-yen="2400">-</td></tr>
-      <tr><td>공항 연계버스 2명 (12/2 귀국 ¥640)</td><td data-yen="1280">-</td></tr>
+      <tr><td>공항 연계버스 2명 (도착 ¥640 + 귀국 ¥640)</td><td data-yen="2560">-</td></tr>
+      <tr><td>JR 요나고 → 마쓰에 2명 (11/29)</td><td data-yen="1020">-</td></tr>
       <tr><td>JR 마쓰에 ↔ 요나고 왕복 2명 (11/30)</td><td data-yen="2040">-</td></tr>
       <tr><td>요나고역 ↔ 가이케 온천 버스 왕복 2명 (약)</td><td data-yen="1200">-</td></tr>
       <tr><td>요나고역 ↔ MEGA 돈키호테 택시 왕복 (약)</td><td data-yen="3000">-</td></tr>
@@ -761,11 +753,11 @@ budget = """
   <div class="card">
     <div class="table-wrap" style="padding:4px 16px">
     <table class="money">
-      <tr><td><b>꼭 현금</b><div class="tiny">마쓰에역 연락버스 (도착 약 ¥1,200) + 인천 노선 연계버스 (귀국 ¥640)</div></td><td data-cash-yen="3680">¥3,680 · ₩31,442</td></tr>
-      <tr><td><b>현금 또는 ICOCA</b><div class="tiny">JR(마쓰에·사카이미나토), 가이케 노선버스 · 트래블월렛 카드로는 못 내요</div></td><td data-cash-yen="5580">¥5,580 · ₩47,676</td></tr>
+      <tr><td><b>꼭 현금</b><div class="tiny">인천 노선 연계버스 (도착 ¥640 + 귀국 ¥640) · 공항 시간표에 "기본 현금"</div></td><td data-cash-yen="2560">¥2,560 · ₩21,873</td></tr>
+      <tr><td><b>현금 또는 ICOCA</b><div class="tiny">JR(마쓰에·사카이미나토), 가이케 노선버스 · 트래블월렛 카드로는 못 내요</div></td><td data-cash-yen="6600">¥6,600 · ₩56,390</td></tr>
       <tr><td><b>카드 확인 못 함 → 현금 준비</b><div class="tiny">돈키호테 왕복 택시 (카드 되는 택시가 많아요)</div></td><td data-cash-yen="3000">¥3,000 · ₩25,632</td></tr>
       <tr><td><b>일부 현금</b><div class="tiny">점심 · 저녁 · 라멘 · 간식 (작은 식당은 현금만 받는 곳이 많아요)</div></td><td data-cash-yen="20000" data-approx="1">약 ¥20,000 · ₩170,880</td></tr>
-      <tr class="sum"><td>준비할 현금<div class="tiny">필요 ¥32,260(<span data-won-of="32260">약 ₩275,629</span>) + 여유 · 하나은행 환전 ¥5,000(신청 완료) + ATM 인출 ¥30,000</div></td><td data-cash-yen="35000">¥35,000 · ₩299,040</td></tr>
+      <tr class="sum"><td>준비할 현금<div class="tiny">필요 ¥32,160(<span data-won-of="32160">약 ₩274,775</span>) + 여유 · 하나은행 환전 ¥5,000(신청 완료) + ATM 인출 ¥30,000</div></td><td data-cash-yen="35000">¥35,000 · ₩299,040</td></tr>
     </table>
     </div>
     <p class="tiny" style="padding:0 16px 12px">원화는 위 예산의 환율로 계산해요. 환율을 바꾸면 같이 바뀌어요.</p>
@@ -777,17 +769,18 @@ budget = """
   <div class="card card-body">
     <div class="row"><strong>이온은행 ATM (트래블월렛)</strong><span class="chip good">해외 카드 가능</span></div>
     <dl class="kv">
-      <dt>첫날</dt><dd><b>이온 마쓰에점</b> · 도미인에서 도보 약 10~12분(850m) · 9:00–22:00</dd>
-      <dt>요나고</dt><dd>이온 요나고에키마에점 1층 ATM 코너 (米子市末広町311) · 9:00–23:00 · 요나고역에서 도보 약 4분</dd>
-      <dt>다른 곳</dt><dd>JU 요나고 다카시마야(米子市角盤町1-30)</dd>
+      <dt>추천</dt><dd><b>이온 요나고에키마에점 1층 ATM 코너</b> (米子市末広町311)</dd>
+      <dt>시간</dt><dd>9:00–23:00</dd>
+      <dt>거리</dt><dd>요나고역에서 도보 약 4분(280m) · 첫날 버스에서 내리자마자 들러요</dd>
+      <dt>다른 곳</dt><dd>이온 마쓰에점(9:00–22:00, 도미인에서 약 850m) · JU 요나고 다카시마야(米子市角盤町1-30)</dd>
     </dl>
     <p class="tiny">공항과 가이케 온천에는 이온은행 ATM이 없어요. 공항 1층 세븐일레븐에 세븐은행 ATM이 있지만 수수료가 붙을 수 있어요. 트래블월렛 수수료는 출발 전에 앱에서 확인하세요.</p>
   </div>
   <div class="card card-body">
     <strong>인출 계획</strong>
     <ol class="timeline">
-      <li class="tl key"><span class="t">출발 전</span><span class="dot"></span><div class="c"><h3>하나은행 엔화 환전 신청 완료 (¥5,000 · <span data-won-of="5000">약 ₩42,720</span>)</h3><p>11/29 인천공항 제2터미널 하나은행에서 수령해요(여권 · 신청 내역). 첫날 마쓰에역 연락버스(2명 약 ¥2,400)와 비상금으로 써요. 요나고 공항에는 이온 ATM이 없어요.</p></div></li>
-      <li class="tl key"><span class="t">11/29</span><span class="dot"></span><div class="c"><h3>체크인 후 이온 마쓰에점 ATM</h3><p>도미인에 짐을 두고 걸어가서(약 850m) 약 ¥30,000(<span data-won-of="30000">약 ₩256,320</span>) 인출. 일요일에도 열어요. 천 엔 단위로 뽑으면 1,000엔권이 섞여 나와 버스 요금 내기 편해요.</p></div></li>
+      <li class="tl key"><span class="t">출발 전</span><span class="dot"></span><div class="c"><h3>하나은행 엔화 환전 신청 완료 (¥5,000 · <span data-won-of="5000">약 ₩42,720</span>)</h3><p>11/29 인천공항 제2터미널 하나은행에서 수령해요(여권 · 신청 내역). 첫날 공항 연계버스(2명 ¥1,280)와 비상금으로 써요. 요나고 공항에는 이온 ATM이 없어요.</p></div></li>
+      <li class="tl key"><span class="t">11/29</span><span class="dot"></span><div class="c"><h3>16:40 이온 요나고에키마에점 ATM</h3><p>연계버스로 요나고역에 내리면 바로 들러서 약 ¥30,000(<span data-won-of="30000">약 ₩256,320</span>) 인출. 일요일에도 열어요. 천 엔 단위로 뽑으면 1,000엔권이 섞여 나와 버스 요금 내기 편해요.</p></div></li>
       <li class="tl"><span class="t">이후</span><span class="dot"></span><div class="c"><h3>부족하면 이온 마쓰에점 · 요나고역 앞 이온</h3><p>마쓰에에서는 이온 마쓰에점, 12/1 이후 요나고에서는 요나고역 앞 이온. 1만 엔권은 돈키호테·편의점에서 깨 두세요.</p></div></li>
     </ol>
   </div>

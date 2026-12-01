@@ -282,7 +282,7 @@ home = f"""
   </div>
   <div class="card">
     <a class="day-link" href="/day3"><div class="day-badge"><span class="d">DAY</span><span class="n">3</span></div>
-      <div><h3>사카이미나토 요괴 마을 · 돈키호테</h3><p>12/1 화 · 요나고 호텔에 짐 맡기고 미즈키 시게루 로드, 호텔에 짐 두고 택시로 MEGA 돈키호테</p></div>{CHEV}</a>
+      <div><h3>요나고역 앞 쉬는 날 · GU · 돈키호테</h3><p>12/1 화 · 호텔에 짐 맡기고 역 앞 점심 · 이온, 저녁에 택시로 GU와 MEGA 돈키호테</p></div>{CHEV}</a>
   </div>
   <div class="card">
     <a class="day-link" href="/day4"><div class="day-badge"><span class="d">DAY</span><span class="n">4</span></div>
@@ -301,7 +301,7 @@ home = f"""
     <div class="row"><span class="muted small">11/29~12/2 평년</span><span class="num">최고 14° / 최저 5~6°</span></div>
     <div class="row"><span class="muted small">하늘</span><span class="small">흐린 날이 많고 하루 해 약 3시간</span></div>
     <div class="row"><span class="muted small">1개월 예보 (10/29)</span><span class="small">평년보다 따뜻할 확률 60% · 11월 말 흐리거나 비 오는 날 많음</span></div>
-    <p class="small muted">아침저녁은 5°까지 내려가고 가이케 바닷가 · 신지호 호숫가 · 사카이미나토는 바람이 차요. 겹쳐 입고, 우산과 방수 겉옷은 매일 들고 다니세요. 11/22쯤부터 주간 예보를 확인하세요. (기상청 요나고 일별 평년값 1991~2020 · 중국지방 1개월 예보)</p>
+    <p class="small muted">아침저녁은 5°까지 내려가고 가이케 바닷가 · 신지호 호숫가는 바람이 차요. 겹쳐 입고, 우산과 방수 겉옷은 매일 들고 다니세요. 11/22쯤부터 주간 예보를 확인하세요. (기상청 요나고 일별 평년값 1991~2020 · 중국지방 1개월 예보)</p>
   </div>
 </section>
 
@@ -401,26 +401,25 @@ GUIDE_DAY2 = guide_card(
 )
 
 GUIDE_DAY3 = guide_card(
-    "yokai-guide", "도미인 → 워싱턴 호텔(짐) → 사카이미나토 → 호텔 → 돈키호테", "12/1",
+    "yokai-guide", "도미인 → 워싱턴 호텔(짐) → 역 앞 → GU · 돈키호테", "12/1",
     [
         ("11:00", "도미인 체크아웃", "캐리어를 들고 마쓰에역으로 (도보 약 5분)."),
         ("11:36", "JR 마쓰에 → 요나고 (보통)", "12:13 요나고 도착 · ¥510. 11:07 특급 야쿠모는 전석 지정에 특급권이 따로 들어서 타지 않아요."),
-        ("12:15", "워싱턴 호텔에 짐 맡기기", "요나고역에서 길 건너 도보 약 2분. 체크인 전이라 프런트에 짐만 맡기고 바로 역으로 돌아와요.",
+        ("12:20", "워싱턴 호텔에 짐 맡기기", "요나고역에서 길 건너 도보 약 2분. 체크인 전이라 프런트에 짐만 맡겨요.",
          ("チェックインまで荷物を預かってください。", "체크인 전까지 짐을 맡아 주세요."), True),
-        ("12:37", "JR 사카이선 (0번 승강장)", "요나고역 0번 승강장에서 사카이미나토행 · 약 50분 · ¥330. 요괴 그림 열차가 다녀요.",
-         ("境港行きはどこから乗りますか？", "사카이미나토행은 어디서 타나요?"), True),
-        ("13:25", "사카이미나토역 도착", "역 앞부터 미즈키 시게루 로드가 시작돼요. 점심 먼저 먹고 걸어요."),
-        ("15:53", "사카이미나토 → 요나고", "16:44 요나고 도착 · ¥330. 그전 열차는 14:37(→15:22), 놓치면 다음은 16:42(→17:37)이에요."),
-        ("16:50", "워싱턴 호텔 체크인 · 짐 전부 두기", "맡겨 둔 캐리어를 찾아 방에 넣고, 낮에 들고 다닌 가방도 다 두고 지갑 · 휴대폰 · 여권(면세용)만 챙겨요.", None, True),
-        ("19:00", "택시 → MEGA 돈키호테", "요나고역 북쪽 출구 택시 승강장에서 약 10분 · 약 ¥1,500. 기사에게 아래 문장을 보여 주세요.",
-         ("MEGAドン・キホーテ米子店までお願いします。", "MEGA 돈키호테 요나고점으로 가 주세요.")),
-        ("19:10", "MEGA 돈키호테 쇼핑", "빈손으로 쇼핑 · 24:00까지 · 면세는 여권 필요. 다 사면 계산대 직원에게 택시를 불러 달라고 해요.",
+        ("12:30", "역 앞 점심", "라멘 반라이 · 라멘 야마토(규코쓰 라멘) 등 역에서 걸어서 2~3분. 먹거리 페이지 참고."),
+        ("오후", "역 앞에서 쉬기", "이온 요나고에키마에(호텔 바로 앞)에서 장보기 · 간식. 체크인이 되면 방에서 쉬어요. 체크인 시작 시간은 프런트에 물어보세요.",
+         ("チェックインは何時からですか？", "체크인은 몇 시부터인가요?")),
+        ("17:00", "역 앞 저녁", "대게 이자카야 다이헤이키(17:00부터, 연중무휴)나 라멘."),
+        ("18:30", "택시 → GU 요나고요나하라점", "짐은 호텔에 두고 빈손으로. 역 북쪽 출구 택시 승강장에서 약 10분 · 약 ¥1,500. GU는 20:00까지예요.",
+         ("ジーユー米子米原店までお願いします。", "GU 요나고요나하라점으로 가 주세요.")),
+        ("19:20", "걸어서 MEGA 돈키호테", "GU에서 약 370m, 걸어서 5~6분. 24:00까지 · 면세는 여권 필요. 다 사면 직원에게 택시를 불러 달라고 해요.",
          ("タクシーを呼んでください。", "택시를 불러 주세요."), True),
         ("20:30", "택시 → 워싱턴 호텔", "산 짐은 택시에 싣고 호텔 앞까지 약 10분 · 약 ¥1,500.",
          ("米子ワシントンホテルプラザまでお願いします。", "요나고 워싱턴 호텔 플라자로 가 주세요.")),
     ],
-    "12:37을 놓치면 다음 사카이선은 13:38(→14:27)이에요. 마쓰에 11:36 열차를 놓치면 12:17(→12:53)을 타고 13:38 사카이선으로 가요. 사카이미나토 수산물 직판센터는 화요일 휴무예요. 택시가 바로 안 잡히면 히노마루 하이어(0859-22-3231)에 전화하거나 직원에게 위 문장을 보여 주세요.",
-    "JR 서일본 사카이선 평일 시간표, Agoda 숙소 위치 정보(요나고역 170m), 돗토리현 수산물 직판센터 안내, MEGA 돈키호테 요나고점 안내.",
+    "마쓰에 11:36 열차를 놓치면 12:17(→12:53)을 타요. 택시 대신 JR 사카이선으로 가도 돼요: 요나고 → 하쿠로초 → 후지미초 → 고토, 세 번째 역 · 약 6분 · ¥150. 한 시간에 1~2대라 시간을 먼저 확인하고, 저녁 고토발 요나고행은 19:57 · 20:59 (평일). GU는 평일 11:00–20:00이라 돈키호테보다 먼저 가요. 택시가 바로 안 잡히면 히노마루 하이어(0859-22-3231)에 전화하거나 직원에게 위 문장을 보여 주세요.",
+    "JR 서일본 시간표, GU 매장 검색(요나고요나하라점), Agoda 숙소 위치 정보(요나고역 170m), MEGA 돈키호테 요나고점 안내.",
 )
 
 GUIDE_DAY4 = guide_card(
@@ -504,33 +503,40 @@ page("day2.html", "요나고 DAY 2", day2, "plan", back="/", header="일정")
 
 day3 = day_tabs("day3") + f"""
 <section class="section">
-  <div><div class="eyebrow">DAY 3 · 12월 1일 화요일</div><h2 style="font-size:24px;margin-top:4px">요괴 마을 사카이미나토와 돈키호테</h2></div>
+  <div><div class="eyebrow">DAY 3 · 12월 1일 화요일</div><h2 style="font-size:24px;margin-top:4px">요나고역 앞에서 쉬고, 저녁엔 GU · 돈키호테</h2></div>
   <div class="card card-body">
   <ol class="timeline">
     {tl("07:30", "도미인 조식", "")}
     {tl("11:00", "체크아웃", "캐리어를 들고 마쓰에역으로 (도보 약 5분)")}
     {tl("11:36", "JR 마쓰에 → 요나고", "보통열차 · 12:13 도착 · ¥510", "move")}
-    {tl("12:15", "워싱턴 호텔에 짐 맡기기", "요나고역에서 길 건너 도보 약 2분 · 맡기고 바로 역으로", "key")}
-    {tl("12:37", "JR 요나고 → 사카이미나토", "0번 승강장 · 13:25 도착 · ¥330. 요괴 그림 열차", "move")}
-    {tl("13:30", "항구 마을 점심", "해산물 덮밥 · 회전초밥. 수산물 직판센터는 화요일 휴무")}
-    {tl("14:30", "미즈키 시게루 로드", "요괴 동상 170여 개가 늘어선 역 앞 거리. 천천히 걸으며 사진 찍기", "key")}
-    {tl("15:53", "JR 사카이미나토 → 요나고", "16:44 도착 · ¥330. 놓치면 다음은 16:42(→17:37)", "move")}
-    {tl("16:50", "워싱턴 호텔 체크인", "캐리어 · 낮 가방 전부 방에 두고 쉬기 · 스탠다드 싱글 2실 · 조식 포함", "key")}
-    {tl("17:30", "역 앞 저녁", "대게 이자카야 다이헤이키(17:00부터)나 라멘. 먹거리 페이지 참고")}
-    {tl("19:00", "택시 → MEGA 돈키호테", "빈손으로 · 역 앞 택시 승강장에서 약 10분 · 약 ¥1,500", "move")}
-    {tl("19:10", "MEGA 돈키호테 쇼핑", "24:00까지 · 면세는 여권 필요", "key")}
+    {tl("12:20", "워싱턴 호텔에 짐 맡기기", "요나고역에서 길 건너 도보 약 2분 · 체크인 전이라 짐만", "key")}
+    {tl("12:30", "역 앞 점심", "라멘 반라이 · 라멘 야마토 등 규코쓰 라멘. 먹거리 페이지 참고")}
+    {tl("오후", "역 앞에서 쉬기", "이온 요나고에키마에에서 장보기 · 간식, 체크인되면 방에서 휴식")}
+    {tl("17:00", "역 앞 저녁", "대게 이자카야 다이헤이키(17:00부터)나 라멘. 먹거리 페이지 참고")}
+    {tl("18:30", "택시 → GU 요나고요나하라점", "빈손으로 · 역 앞 택시 승강장에서 약 10분 · 약 ¥1,500 · GU는 20:00까지", "move")}
+    {tl("19:20", "걸어서 MEGA 돈키호테", "GU에서 약 370m, 5~6분 · 24:00까지 · 면세는 여권 필요", "key")}
     {tl("20:30", "택시 → 호텔", "산 짐은 택시에 싣고 호텔 앞까지 · 약 ¥1,500", "move")}
   </ol>
   </div>
   {GUIDE_DAY3}
   <div class="card card-body">
+    <div class="row"><strong>GU 요나고요나하라점</strong><span class="chip accent">쇼핑</span></div>
+    <dl class="kv">
+      <dt>현지 이름</dt><dd>ジーユー 米子米原店</dd>
+      <dt>위치</dt><dd>米子市米原6丁目7-12 · MEGA 돈키호테에서 약 370m (걸어서 5~6분)</dd>
+      <dt>영업</dt><dd>평일 11:00–20:00 · 주말 10:00–20:00</dd>
+      <dt>면세</dt><dd>확인 못 함 · 계산할 때 여권을 보여 주고 물어보세요</dd>
+    </dl>
+    <p class="tiny">GU 앱 쿠폰은 일본 앱 계정만 된다는 후기가 있어요. 20:00에 닫으니 돈키호테보다 먼저 가요.</p>
+  </div>
+  <div class="card card-body">
     <div class="row"><strong>MEGA 돈키호테 요나고점</strong><span class="chip accent">쇼핑</span></div>
     <dl class="kv">
-      <dt>위치</dt><dd>米子市米原2丁目1-1 · JR 고토(後藤)역 바로 옆</dd>
+      <dt>위치</dt><dd>米子市米原2丁目1-1 · JR 고토(後藤)역 바로 옆 (요나고역에서 사카이선 세 번째 역, 약 6분 · ¥150)</dd>
       <dt>영업</dt><dd>9:00–24:00 · 연중무휴</dd>
       <dt>면세</dt><dd>가능 (여권 필요)</dd>
       <dt>결제</dt><dd>신용카드, 은련, ICOCA·Suica 등 교통카드</dd>
-      <dt>가는 법</dt><dd>호텔에 짐을 다 두고 택시로 약 10분 · 돌아올 때도 택시(약 ¥1,500씩)</dd>
+      <dt>가는 법</dt><dd>GU에서 걸어서 5~6분 · 돌아올 때는 택시로 호텔까지 약 10분(약 ¥1,500)</dd>
     </dl>
     <p class="tiny">기내 수하물은 1인 10kg까지예요. 호텔에 돌아와서 무게를 나눠 담으세요. 택시는 직원에게 「タクシーを呼んでください」를 보여 주면 불러 줘요.</p>
   </div>
@@ -673,8 +679,8 @@ transport = """
     <p class="small muted">버스로 신지코온센역, 이치바타 전철로 보겔파크, 호리카와 유람선, 택시로 미술관 앞 호숫가</p>
   </a>
   <a class="card card-body" href="/day3#yokai-guide" style="text-decoration:none">
-    <div class="row"><strong>도미인 → 워싱턴 호텔(짐) → 사카이미나토 → 돈키호테</strong><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
-    <p class="small muted">11:00 체크아웃 → 마쓰에 11:36 열차 → 요나고 호텔에 짐 맡기고 12:37 사카이선 0번 승강장, 저녁엔 빈손으로 택시 타고 돈키호테</p>
+    <div class="row"><strong>도미인 → 워싱턴 호텔(짐) → 역 앞 → GU · 돈키호테</strong><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
+    <p class="small muted">11:00 체크아웃 → 마쓰에 11:36 열차 → 요나고 호텔에 짐 맡기고 역 앞에서 쉬기, 저녁엔 빈손으로 택시 타고 GU → 돈키호테</p>
   </a>
   <a class="card card-body" href="/day4#airport-return-guide" style="text-decoration:none">
     <div class="row"><strong>요나고역 → 공항 가는 길</strong><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
@@ -708,7 +714,6 @@ transport = """
     <table class="money">
       <tr><td>요나고 ↔ 마쓰에 (JR 산인본선 보통)<div class="tiny">약 30분 · 11/29, 11/30 왕복, 12/1<br>요나고 → 야스기 → 아라시마 → 이야 → 히가시마쓰에 → 마쓰에 (다섯 번째 역)</div></td><td>¥510</td></tr>
       <tr><td>요나고역 ↔ 가이케 온천 (가이케선 버스)<div class="tiny">약 20분 · 평일 시간당 2–4편 · 막차 20:45</div></td><td>약 ¥300</td></tr>
-            <tr><td>요나고 ↔ 사카이미나토 (JR 사카이선)<div class="tiny">약 50분 · 요괴 그림 열차 · 0번 승강장</div></td><td>¥330</td></tr>
     </table>
     </div>
   </div>
@@ -739,9 +744,8 @@ budget = """
       <tr><td>버스 · 이치바타 전철 · 택시 (11/30 · 약)</td><td data-yen="3600">-</td></tr>
       <tr><td>보겔파크 2명 (약 ¥1,750)</td><td data-yen="3500">-</td></tr>
       <tr><td>호리카와 유람선 2명 (약)</td><td data-yen="3200">-</td></tr>
-      <tr><td>요나고역 ↔ MEGA 돈키호테 택시 왕복 (약)</td><td data-yen="3000">-</td></tr>
+      <tr><td>요나고역 → GU · 돈키호테 → 호텔 택시 왕복 (약)</td><td data-yen="3000">-</td></tr>
       <tr><td>JR 마쓰에 → 요나고 2명 (12/1)</td><td data-yen="1020">-</td></tr>
-      <tr><td>사카이미나토 JR 왕복 2명</td><td data-yen="1320">-</td></tr>
       <tr><td>저녁 3번 2명 (1인 1끼 약 ¥3,000)</td><td data-yen="18000">-</td></tr>
       <tr><td>점심 3번 · 간식 2명 (1인 1끼 약 ¥1,500)</td><td data-yen="14000">-</td></tr>
       <tr><td class="muted">현지 지출 합계</td><td id="yen-sum" class="muted">-</td></tr>
@@ -757,8 +761,8 @@ budget = """
     <div class="table-wrap" style="padding:4px 16px">
     <table class="money">
       <tr><td><b>꼭 현금</b><div class="tiny">인천 노선 연계버스 (도착 ¥640 + 귀국 ¥640) · 공항 시간표에 "기본 현금"</div></td><td data-cash-yen="2560">¥2,560 · ₩21,873</td></tr>
-      <tr><td><b>현금 또는 ICOCA</b><div class="tiny">JR(마쓰에·사카이미나토), 가이케 노선버스 · 트래블월렛 카드로는 못 내요</div></td><td data-cash-yen="6600">¥6,600 · ₩56,390</td></tr>
-      <tr><td><b>카드 확인 못 함 → 현금 준비</b><div class="tiny">돈키호테 왕복 택시 (카드 되는 택시가 많아요)</div></td><td data-cash-yen="3000">¥3,000 · ₩25,632</td></tr>
+      <tr><td><b>현금 또는 ICOCA</b><div class="tiny">JR(마쓰에), 가이케 노선버스 · 트래블월렛 카드로는 못 내요</div></td><td data-cash-yen="5280">¥5,280 · ₩45,112</td></tr>
+      <tr><td><b>카드 확인 못 함 → 현금 준비</b><div class="tiny">GU · 돈키호테 왕복 택시 (카드 되는 택시가 많아요)</div></td><td data-cash-yen="3000">¥3,000 · ₩25,632</td></tr>
       <tr><td><b>일부 현금</b><div class="tiny">점심 · 저녁 · 라멘 · 간식 (작은 식당은 현금만 받는 곳이 많아요)</div></td><td data-cash-yen="20000" data-approx="1">약 ¥20,000 · ₩170,880</td></tr>
       <tr class="sum"><td>준비할 현금<div class="tiny">필요 ¥32,160(<span data-won-of="32160">약 ₩274,775</span>) + 여유 · 하나은행 환전 ¥5,000(신청 완료) + ATM 인출 ¥30,000</div></td><td data-cash-yen="35000">¥35,000 · ₩299,040</td></tr>
     </table>
@@ -812,10 +816,10 @@ food = """
     <div class="row"><strong>신지호 재첩 · 신지호 7진미</strong><span class="chip accent">シジミ</span></div>
     <p class="small muted">신지호는 일본 대표 재첩(시지미) 산지예요. 재첩 된장국과 빙어 · 농어 같은 「신지호 7진미(宍道湖七珍)」를 마쓰에역 주변 향토 요리집에서 먹을 수 있어요. 둘째 날 저녁.</p>
   </div>
-  <div class="section-head" style="margin-top:8px"><h2>요나고역 앞 (셋째 날 저녁 ~ 넷째 날)</h2></div>
+  <div class="section-head" style="margin-top:8px"><h2>요나고역 앞 (셋째 날 점심 ~ 넷째 날)</h2></div>
   <div class="card card-body">
     <div class="row"><strong>라멘 야마토</strong><span class="chip">ラーメン大和</span></div>
-    <p class="small muted">요나고의 명물 규코쓰(소뼈) 라멘. 역 앞 야요이초. 한 그릇 ¥550, 11:00–22:45, 일요일 휴무라 12/2(수) 점심에 가기 좋아요.</p>
+    <p class="small muted">요나고의 명물 규코쓰(소뼈) 라멘. 역 앞 야요이초. 한 그릇 ¥550, 11:00–22:45, 일요일 휴무라 12/1(화) 점심이나 12/2(수) 점심에 가기 좋아요. 영업시간은 가기 전에 구글 지도로 확인하세요.</p>
   </div>
   <div class="card card-body">
     <div class="row"><strong>라멘 반라이</strong><span class="chip">ラーメンばんらい</span></div>
@@ -834,8 +838,15 @@ food = """
     <div class="row"><strong>오션 레스토랑</strong><span class="chip">연중무휴</span></div>
     <p class="small muted">당일치기 온천 시설 안 식당. 10:00–24:00, 산인 지역 식재료 요리. 영업 정보는 바뀔 수 있어요.</p>
   </div>
-  <div class="section-head" style="margin-top:8px"><h2>사카이미나토 (셋째 날 점심)</h2></div>
-  <p class="small muted">항구 마을이라 해산물 덮밥과 회전초밥 집이 많아요. 수산물 직판센터는 화요일 휴무라 12/1에는 쉬어요.</p>
+  <div class="section-head" style="margin-top:8px"><h2>역 앞 · 호텔 근처 간단히</h2></div>
+  <div class="card card-body">
+    <div class="row"><strong>이온 요나고에키마에</strong><span class="chip">호텔 바로 앞</span></div>
+    <p class="small muted">식품 매장에서 초밥 · 도시락 · 반찬을 사서 호텔에서 먹어도 좋아요. 저녁 늦게는 할인 스티커가 붙어요(블로그 후기). 돈키호테 식품 코너 초밥은 19시만 넘어도 다 팔린다는 후기가 있어요.</p>
+  </div>
+  <div class="card card-body">
+    <div class="row"><strong>로손 · 세븐일레븐</strong><span class="chip">편의점</span></div>
+    <p class="small muted">로손 「모찌뿌요」(쫀득한 빵 디저트)가 유명해요. 역 안 세븐일레븐은 밤에 일찍 닫을 수 있어요.</p>
+  </div>
   <div class="note info"><span class="mk">i</span><span>마쓰바가니(대게) 시즌은 2026년 11월 6일부터 2027년 3월 20일까지예요.</span></div>
 </section>
 """
